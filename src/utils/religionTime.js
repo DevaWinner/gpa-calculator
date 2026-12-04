@@ -19,6 +19,7 @@ export const TERM_REFERENCE_DATES = {
   "26B4": "2026-06-29",
   "26B5": "2026-08-31",
   "26B6": "2026-10-26",
+  "27B1": "2027-01-04",
 };
 
 const DAY_NAMES = [
