@@ -443,16 +443,13 @@ function ReligionLookup() {
 	}, [baseMatches, eligibleOnly, eligibleKey, openOnly, zone, term]);
 
 	/**
-	 * Collapse to one entry per local gathering time — sections meeting at the
-	 * same moment are the same choice for the student. Grouped by the *local*
-	 * weekday, which the UTC weekday can't stand in for.
+	 * Group sections by local gathering time and CMIS area, under the local
+	 * weekday.
 	 */
 	const days = useMemo(() => {
 		const slots = new Map();
 		for (const r of results) {
-			const key =
-				`${r.local.weekdayIndex}|${r.local.minuteOfWeek}` +
-				(allAreas ? `|${r.section.area}` : "");
+			const key = `${r.local.weekdayIndex}|${r.local.minuteOfWeek}|${r.section.area}`;
 			if (!slots.has(key)) {
 				slots.set(key, {
 					key,
@@ -465,7 +462,7 @@ function ReligionLookup() {
 					crossesDay: r.local.crossesDay,
 					mountain: bareTime(r.section.mountainTime),
 					utc: bareTime(r.section.utcTime),
-					area: allAreas ? r.section.area : "",
+					area: r.section.area,
 					rows: [],
 				});
 			}
@@ -491,7 +488,7 @@ function ReligionLookup() {
 				slots: list,
 				count: list.reduce((n, s) => n + s.rows.length, 0),
 			}));
-	}, [results, allAreas]);
+	}, [results]);
 
 	const courseName = data.courses.find((c) => c.course === course)?.name;
 	const countryName = countries.find((c) => c.code === country)?.name;
